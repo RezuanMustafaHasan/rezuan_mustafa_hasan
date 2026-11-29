@@ -1,0 +1,58 @@
+{
+  "bangla-preference": {
+    "repo": "RezuanMustafaHasan/bangla-preference-dataset",
+    "commit": "7d2c2d9e925b3dbdde5945ec3531d54245ce6f7d"
+  },
+  "bangla-punctuation": {
+    "repo": "RezuanMustafaHasan/BERT-BiLSTM-PucntuationRestoration",
+    "commit": "b6c842cc3295f26655983d714b7adecf13676289"
+  },
+  "wanderlust": {
+    "repo": "RezuanMustafaHasan/Wanderlust",
+    "commit": "a4982a080f7f52754f0cdacff165f6f3fb3f36a5"
+  },
+  "mini-marketplace": {
+    "repo": "RezuanMustafaHasan/mini-marketplace",
+    "commit": "0a5c8fb186eddb0174b9ef294385752578301041"
+  },
+  "photon": {
+    "repo": "RezuanMustafaHasan/Photon",
+    "commit": "08ec2229077872bf1942fa0f257f987ec93dc229"
+  },
+  "parcel-sorting": {
+    "repo": "RezuanMustafaHasan/ParcelSortingCoveyorOpenGL",
+    "commit": "999ccb9f0c192ea30a7f043f58fce3899ac530f8"
+  },
+  "bloomfolio": {
+    "repo": "RezuanMustafaHasan/Bloomfolio",
+    "commit": "2d0296a8659cda20e743f96622c05b58fc91751f"
+  },
+  "newsbit": {
+    "repo": "RezuanMustafaHasan/NewsBit",
+    "commit": "4531b9b88f021c9da58620ac1fafc19b0aaeeb57"
+  },
+  "newsbit-api": {
+    "repo": "RezuanMustafaHasan/NewsBitAPI",
+    "commit": "f65506bc19b8c595ac0865cc60285a04a3ef29d1"
+  },
+  "shologuti": {
+    "repo": "RezuanMustafaHasan/SholoGuti",
+    "commit": "f28167205a4dafd97dea2cfe65fae8f0e041a91e"
+  },
+  "stock-analyzer": {
+    "repo": "RezuanMustafaHasan/Stock-Analyzer",
+    "commit": "5016316d0feabe249e47d2aa7a1f6f54fee275b4"
+  },
+  "compiler-ast": {
+    "repo": "RezuanMustafaHasan/CompilerProjectAST",
+    "commit": "7c6dea2a324353530050473e4eb3d9218f80da2b"
+  },
+  "jagoo-bahee": {
+    "repo": "tasmirz/jagoo-bahee",
+    "commit": "458ac40bb96390a545f517416fd7eccf8f105868"
+  },
+  "therapeia": {
+    "repo": "rezwanahammad/Therapeia",
+    "commit": "def7dadda5d27e44b3f1c1b385e297716070ab59"
+  }
+}
