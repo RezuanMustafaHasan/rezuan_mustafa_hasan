@@ -220,6 +220,7 @@ function FeatureCard({ project, compact = false }) {
 }
 
 function Home() {
+  const selectedProjects = projects.filter((project) => project.featured)
   return (
     <>
       <section className="hero">
@@ -264,7 +265,7 @@ function Home() {
           </a>
         </div>
         <div className="feature-grid">
-          {projects.slice(0, 3).map((project) => (
+          {selectedProjects.map((project) => (
             <FeatureCard key={project.id} project={project} />
           ))}
         </div>
@@ -288,13 +289,13 @@ function Home() {
             <div className="skill-row" key={name}>
               <h3>{name}</h3>
               <ul className="tags skill-evidence">
-                {values.map(({ name: skill, id, path }) => (
+                {values.map(({ name: skill, id, path, revision }) => (
                   <li key={skill}>
                     <a
                       href={
                         id === 'bangla-preference'
                           ? '#/blogs/' + id
-                          : sourceUrl(id, path)
+                          : sourceUrl(id, path, revision)
                       }
                       {...(id === 'bangla-preference' ? {} : repoProps)}
                     >

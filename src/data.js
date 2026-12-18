@@ -9,6 +9,7 @@ export const projects = [
     id: 'bangla-punctuation',
     name: 'Bangla Punctuation Restoration',
     category: 'ML & NLP',
+    featured: true,
     description:
       'Restoring punctuation in Bangla text with fine-tuned BanglaBERT and a fastText–BiLSTM baseline.',
     detail:
@@ -20,6 +21,7 @@ export const projects = [
     id: 'jagoo-bahee',
     name: 'Jagoo Bahee',
     category: 'Distributed systems',
+    featured: true,
     description:
       'A federated community forum that keeps posts moving when internet connections break.',
     detail:
@@ -44,11 +46,12 @@ export const projects = [
     id: 'photon',
     name: 'Photon',
     category: 'AI engineering',
+    featured: true,
     description:
       'A physics study app for Bangladeshi HSC students, with guided explanations in Bangla and English.',
     detail:
-      'Students can choose a lesson, ask follow-up questions, and take topic-based quizzes. A separate admin portal manages lessons and images.',
-    tech: ['React', 'FastAPI', 'LangChain', 'MongoDB'],
+      'The FastAPI tutor uses LangChain to answer questions with the current lesson and conversation history. An early LangGraph prototype saved conversation state in checkpoints. Students can resume lessons and take topic-based quizzes. A separate admin portal manages lessons and images.',
+    tech: ['LangChain', 'LangGraph', 'FastAPI', 'React', 'MongoDB'],
     repo: ownRepo('Photon'),
   },
   {

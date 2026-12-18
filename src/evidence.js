@@ -1,18 +1,18 @@
 import repositories from './repositories.json' with { type: 'json' }
 
-export function sourceUrl(id, path = 'README.md') {
+export function sourceUrl(id, path = 'README.md', revision) {
   const { repo, commit } = repositories[id]
   return (
     'https://github.com/' +
     repo +
     '/blob/' +
-    commit +
+    (revision ?? commit) +
     '/' +
     path.split('/').map(encodeURIComponent).join('/')
   )
 }
 
-// Each row identifies an implementation, experiment, or project document that demonstrates the skills.
+// Each row links skills to a source and can pin an earlier revision.
 export const evidence = [
   ['Programming', 'bangla-punctuation', 'bert/model.py', ['Python']],
   ['Programming', 'compiler-ast', 'parser_runtime.c', ['C']],
@@ -64,6 +64,13 @@ export const evidence = [
     'photon',
     'docs/ARCHITECTURE.md',
     ['LangChain', 'Lesson-grounded generation'],
+  ],
+  [
+    'Language models',
+    'photon',
+    'FastAPI/graph/simple_graph.py',
+    ['LangGraph'],
+    '54624cf567efcbc6786a7ffb51f96b382792bf05',
   ],
   [
     'Evaluation & algorithms',
@@ -210,9 +217,11 @@ export const evidence = [
 ]
 
 export const skillGroups = new Map()
-for (const [group, id, path, skills] of evidence) {
+for (const [group, id, path, skills, revision] of evidence) {
   if (!skillGroups.has(group)) skillGroups.set(group, [])
-  for (const name of skills) skillGroups.get(group).push({ name, id, path })
+  for (const name of skills) {
+    skillGroups.get(group).push({ name, id, path, revision })
+  }
 }
 
 export function skillsCSV() {
@@ -227,7 +236,7 @@ export function skillsCSV() {
       'Source URL',
     ],
   ]
-  for (const [category, id, path, names] of evidence) {
+  for (const [category, id, path, names, revision] of evidence) {
     const { repo, commit } = repositories[id]
     for (const skill of names)
       rows.push([
@@ -235,9 +244,9 @@ export function skillsCSV() {
         skill,
         repo,
         path,
-        commit,
+        revision ?? commit,
         id === 'bangla-preference' ? 'Private' : 'Public',
-        sourceUrl(id, path),
+        sourceUrl(id, path, revision),
       ])
   }
   return (
