@@ -49,6 +49,7 @@ const pageHeading = {
 }
 const lastGraded = terms.filter((term) => term.gpa).at(-1)
 const repoProps = { target: '_blank', rel: 'noreferrer' }
+const cvUrl = './assets/Rezuan-Mustafa-Hasan-CV.pdf'
 
 function Logo() {
   return (
@@ -247,12 +248,8 @@ function Home() {
             <a className="btn primary" href="#/projects">
               <Layers3 size={18} /> Explore projects
             </a>
-            <a
-              className="btn secondary"
-              href="./assets/Hasan.pdf"
-              {...repoProps}
-            >
-              <FileText size={17} /> View résumé
+            <a className="btn secondary" href={cvUrl} download>
+              <Download size={17} /> Download CV
             </a>
           </div>
         </div>
@@ -310,11 +307,11 @@ function Home() {
           ))}
         </div>
         <p className="resume-skills">
-          Additional skills listed in my{' '}
-          <a href="./assets/Hasan.pdf" {...repoProps}>
-            résumé
+          See my{' '}
+          <a href={cvUrl} {...repoProps}>
+            CV
           </a>{' '}
-          include C#, pandas, and Matplotlib.
+          for more on my technical background.
         </p>
       </section>
     </>
