@@ -4,6 +4,8 @@ import {
   Menu,
   X,
   Mail,
+  Phone,
+  Linkedin,
   Github,
   FileText,
   Layers3,
@@ -22,7 +24,7 @@ import {
   LibraryBig,
 } from 'lucide-react'
 import { Artwork, Portrait } from './Artwork'
-import { projects, email, github, paper } from './data'
+import { projects, email, phone, linkedin, github, paper } from './data'
 import { skillGroups, sourceUrl } from './evidence'
 import { notes } from './fieldnotes'
 import { Article, JournalIndex } from './Journal'
@@ -126,21 +128,45 @@ function Header({ page, onNavigate }) {
   )
 }
 
-function Footer() {
+function ContactLinks({ compact = false }) {
+  return (
+    <nav className="contact-links" aria-label="Contact and profiles">
+      <div className="contact-link-group">
+        <a href={'mailto:' + email}>
+          <Mail size={16} aria-hidden="true" /> {compact ? 'Email' : email}
+        </a>
+        <a href={'tel:' + phone}>
+          <Phone size={16} aria-hidden="true" /> {compact ? 'Call' : phone}
+        </a>
+      </div>
+      <div className="contact-link-group">
+        <a href={linkedin} {...repoProps}>
+          <Linkedin size={16} aria-hidden="true" /> LinkedIn
+        </a>
+        <a href={github} {...repoProps}>
+          <Github size={16} aria-hidden="true" /> GitHub
+        </a>
+      </div>
+    </nav>
+  )
+}
+
+function Footer({ onNavigate }) {
   return (
     <footer>
       <div className="frame footer-inner">
-        <div className="footer-credit">
-          <span className="mini-mark">rh.</span> Rezuan Mustafa Hasan
-        </div>
-        <div className="footer-links">
-          <a href={github} {...repoProps}>
-            <Github size={16} /> GitHub
-          </a>
-          <a href={'mailto:' + email}>
-            <Mail size={16} /> Email
-          </a>
-        </div>
+        <a
+          className="footer-credit"
+          href={route('Home')}
+          aria-label="Rezuan Mustafa Hasan, portfolio home"
+          onClick={onNavigate}
+        >
+          <span className="mini-mark" aria-hidden="true">
+            rh.
+          </span>{' '}
+          Rezuan Mustafa Hasan
+        </a>
+        <ContactLinks compact />
       </div>
     </footer>
   )
@@ -253,6 +279,7 @@ function Home() {
               <Download size={17} /> Download CV
             </a>
           </div>
+          <ContactLinks />
         </div>
         <Portrait />
       </section>
@@ -719,6 +746,9 @@ function App() {
     blogs: Blogs,
   }
   const Page = routes[page] || Home
+  function onNavigate() {
+    if (page === 'home') window.scrollTo(0, 0)
+  }
   return (
     <>
       <a
@@ -731,12 +761,7 @@ function App() {
       >
         Skip to content
       </a>
-      <Header
-        page={page}
-        onNavigate={() => {
-          if (page === 'home') window.scrollTo(0, 0)
-        }}
-      />
+      <Header page={page} onNavigate={onNavigate} />
       <main
         ref={main}
         tabIndex="-1"
@@ -752,7 +777,7 @@ function App() {
           <Page />
         )}
       </main>
-      <Footer />
+      <Footer onNavigate={onNavigate} />
     </>
   )
 }

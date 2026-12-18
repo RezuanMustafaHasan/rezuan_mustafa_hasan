@@ -1,4 +1,6 @@
 export const email = 'hasanideal2002@gmail.com'
+export const phone = '+8801748855331'
+export const linkedin = 'https://www.linkedin.com/in/rezuan-mustafa-hasan-ab0ab9242/'
 export const github = 'https://github.com/RezuanMustafaHasan'
 export const paper =
   'https://github.com/tasmirz/jagoo-bahee/blob/HEAD/output/pdf/2056.pdf'

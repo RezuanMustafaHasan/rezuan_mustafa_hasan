@@ -106,8 +106,7 @@ ul {
 }
 .brand,
 .footer-credit,
-.footer-links,
-.footer-links a,
+.contact-links a,
 .btn,
 .text-link,
 .contact-btn,
@@ -268,6 +267,25 @@ main {
   gap: 12px;
   flex-wrap: wrap;
   margin-top: 24px;
+}
+.contact-links,
+.contact-link-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.hero .contact-links {
+  margin-top: 14px;
+}
+.contact-links a {
+  gap: 6px;
+  min-height: 32px;
+  font-size: 0.86rem;
+  font-weight: 550;
+}
+.contact-links svg {
+  flex-shrink: 0;
+  color: var(--muted);
 }
 .btn {
   min-height: 44px;
@@ -515,7 +533,8 @@ h2 {
   white-space: nowrap;
 }
 .text-link:hover,
-.footer-links a:hover,
+.contact-links a:hover,
+.footer-credit:hover,
 .project-row h3 a:hover,
 .breadcrumbs a:hover {
   text-decoration: underline;
@@ -618,10 +637,12 @@ footer {
 }
 .footer-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 6px 18px;
   min-height: 78px;
+  padding-block: 12px;
 }
 .footer-credit {
   gap: 10px;
@@ -634,14 +655,6 @@ footer {
   font-size: 1.15rem;
   border-radius: 5px;
   padding-right: 2px;
-}
-.footer-links {
-  gap: 21px;
-}
-.footer-links a {
-  gap: 6px;
-  font-size: 0.86rem;
-  font-weight: 550;
 }
 .sr-only,
 .skip:not(:focus) {
@@ -1241,8 +1254,9 @@ footer {
     display: inline-block;
     margin-right: 5px;
   }
-  .footer-links {
-    gap: 10px;
+  .footer-inner .contact-links,
+  .footer-inner .contact-link-group {
+    column-gap: 12px;
   }
   .footer-credit {
     font-size: 0.8rem;
@@ -1268,9 +1282,6 @@ footer {
   }
   .footer-credit {
     gap: 6px;
-  }
-  .footer-links {
-    gap: 8px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
